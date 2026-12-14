@@ -23,16 +23,16 @@ with open("e_rating.json", "r", encoding="utf-8") as file:
 basepath = [0,0,0]
 
 
-def getlineup(jsondata, lineup, pitcherarm, pitcherbalance):
+def getlineup_json(jsondata, lineup, pitcherarm, pitcherbalance):
 	lineuporder = []
 	positions = ["C", "1B", "2B", "SS", "3B", "LF", "CF", "RF", "DH"]
 	stratpositions = ["s_ca", "s_1b", "s_2b", "s_ss","s_3b", "s_lf", "s_cf", "s_rf", "s_dh"]
 	count = 0
 	while count < 9:
 		fillin = [{"ID": 0, "Position": "", "Bats": "", "s_bal": "E", "s_obtbvr": 0, "s_obtbvl": 0, "s_ca": 599, "s_1b": 599, "s_2b": 599, "s_ss": 599, "s_3b": 599, "s_lf": 599, "s_cf": 599, "s_rf": 599}]
-		lineup = lineup_assignposition(lineup, jsondata, pitcherarm, pitcherbalance, fillin, positions[count], stratpositions[count])
+		lineup = lineup_assignposition_json(lineup, jsondata, pitcherarm, pitcherbalance, fillin, positions[count], stratpositions[count])
 		count += 1
-	
+    	
 	'''
 	for player in jsondata:
 		if player["s_ca"] != None and player['Position'] == "":
@@ -66,33 +66,32 @@ def getlineup(jsondata, lineup, pitcherarm, pitcherbalance):
 			previousbat = lineuporder[-1]["Bats"]
 
 		if count == 1:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obvlhp", "s_obvrhp", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obvlhp", "s_obvrhp", "x", "x", "x", "x")
 		elif count == 2:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_hitvlhp", "s_hitvrhp", "s_dpvlhp", "s_dpvrhp", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_hitvlhp", "s_hitvrhp", "s_dpvlhp", "s_dpvrhp", "x", "x")
 		elif count == 3:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
 		elif count == 4:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
 		elif count == 5:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
 		elif count == 6:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
 		elif count == 7:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
 		elif count == 8:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
 		elif count == 9:
-			player = lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
-		#print("SELECTED:", count, player['LastName'] if player else None)
+			player = lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, "s_spd", "s_obtbvl", "s_obtbvr", "x", "x", "x", "x")
+			#print("SELECTED:", count, player['LastName'] if player else None)
 		if player is not None:
 			lineuporder.append(player)
 		count += 1
 
-
 	return lineuporder
 	#lineup.append(player)
 
-def lineup_assignposition(lineup, jsondata, pitcherarm, pitcherbalance, fillin, position, stratposition):
+def lineup_assignposition_json(lineup, jsondata, pitcherarm, pitcherbalance, fillin, position, stratposition):
 	if position != "DH":
 		while fillin[0]['ID'] == 0:
 			for player in jsondata:
@@ -127,18 +126,15 @@ def lineup_assignposition(lineup, jsondata, pitcherarm, pitcherbalance, fillin, 
 				fillin[0] = player
 		if fillin[0]['ID'] == 0:
 			print(f"{position} - Failed to find hitter")
-	
-
-
+    	
 	for player in jsondata:
 		if player['ID'] == fillin[0]['ID']:
 			player['Position'] = position
 			lineup.append(player)
 
-
 	return lineup
 
-def lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, spd, cat1l, cat1r, cat2l, cat2r, cat3l, cat3r):
+def lineup_order_json(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previousbat, spd, cat1l, cat1r, cat2l, cat2r, cat3l, cat3r):
 	for player in lineup:
 		if cat2l == "x" and cat2r == "x":
 			xl = 0
@@ -151,7 +147,7 @@ def lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previ
 			if (count < 3 or count > 7):
 				if x <= 20 and player['s_spd'] >= fillin[0]['s_spd']:
 					fillin[0] = player
-				#Note: get returns the second parameter '0', if cat2l does not exist as a key
+					#Note: get returns the second parameter '0', if cat2l does not exist as a key
 				elif pitcherarm == "L" and (player[cat1l] - xl) > (fillin[0][cat1l] - fillin[0].get(cat2l, 0)):
 					fillin[0] = player
 				elif pitcherarm == "R" and (player[cat1r] - xr) > (fillin[0][cat1r] - fillin[0].get(cat2r, 0)):
@@ -172,7 +168,7 @@ def lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previ
 					fillin[0] = player
 
 	if fillin[0]['ID'] == 0:
-		#print(f"Lineup Slot {count} - Failed to get player")
+	#print(f"Lineup Slot {count} - Failed to get player")
 		for player in lineup:
 			if not any(x['ID'] == player['ID'] for x in lineuporder):
 				if pitcherarm == "L" and player['s_obtbvl'] > fillin[0]['s_obtbvl']:
@@ -183,6 +179,124 @@ def lineup_order(lineup, jsondata, lineuporder, pitcherarm, fillin, count, previ
 	for player in lineup:
 		if player['ID'] == fillin[0]['ID']:
 			return player
+
+def getlineup(jsondata, lineup, firstname, lastname, pitcherarm, pitcherbalance):
+	print(f"Determine positions for lineup vs {firstname} {lastname} ({pitcherarm})")
+	positions = ["C", "1B", "2B", "SS", "3B", "LF", "CF", "RF", "DH"]
+	stratpositions = ["s_ca", "s_1b", "s_2b", "s_ss","s_3b", "s_lf", "s_cf", "s_rf", "LastName"]
+	count = 0
+	menuid = []
+	selected = []
+	confirm = True
+	while confirm:
+		for pos in positions:
+			menucount = 1
+			print(f"Please select a player to play {pos}") 
+			for player in jsondata:
+			#print(f"test - {player['LastName']} - {player[stratpositions[count]]}")
+				if player[stratpositions[count]] != None and player['ID'] not in selected:
+					print(f"{menucount}. {player['FirstName']} {player['LastName']} - {pos}: {player[stratpositions[count]]}")
+					menuid.append(player['ID'])
+					menucount += 1
+			count += 1
+			verify = True
+			while verify:
+				choice = int(input(f"Type in the number of the player 1 - {menucount - 1}: "))
+				if choice >= 1 and choice <= menucount:
+					verify = False
+				else:
+					print("Invalid selection.  Try again")
+			for player in jsondata:
+				if player['ID'] == menuid[choice - 1]:
+					player['GamePosition'] = pos
+					lineup.append(player)
+					selected.append(player['ID'])
+			menuid = []
+			print("")
+			print("")
+		print('------------------')
+
+		count = 0
+		print("Defense positions")
+		for pos in positions:
+			print(f"{pos} {lineup[count]['FirstName']} {lineup[count]['LastName']}")
+			count += 1
+
+		confirmchoice = input("Does this correct? (Y/n)")
+		if confirmchoice == "Y" or confirmchoice == "y":
+			confirm = False
+		else:
+			lineup = []
+			selected = []
+			menuid = []
+			count = 0
+    	
+	lineup = getlineuporder(lineup, firstname, lastname, pitcherarm)		
+	return lineup
+
+def getlineuporder(lineup, firstname, lastname, pitcherarm):
+	print("")
+	print("")
+	print("-------------------------")
+	print(f"Determine lineup order for lineup vs {firstname} {lastname} ({pitcherarm})")
+	ordernouns = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"]
+	count = 0
+	menuid = []
+	selected = []
+	newlineup = []
+	confirm = True
+	while confirm:
+		for order in ordernouns:
+			menucount = 1
+			if count > 0:
+				print("Current Lineup")
+				for playerx in newlineup:
+					print(f"({playerx['Bats']}) {playerx['FirstName']} {playerx['LastName']}")
+			print("")		
+			print(f"Please select a player to hit {order}")
+
+			for player in lineup:
+			#print(f"test - {player['LastName']} - {player[stratpositions[count]]}")
+				if player['ID'] not in selected:
+					print(f"{menucount}. {player['GamePosition']} {player['FirstName']} {player['LastName']} ({player['Bats']})")
+					menuid.append(player['ID'])
+					menucount += 1
+			count += 1
+			verify = True
+			while verify:
+				choice = int(input(f"Type in the number of the player 1 - {menucount - 1}: "))
+				if choice >= 1 and choice <= menucount:
+					verify = False
+				else:
+					print("Invalid selection.  Try again")
+			for player in lineup:
+				if player['ID'] == menuid[choice - 1]:
+					newlineup.append(player)
+					selected.append(player['ID'])
+			menuid = []
+			print("")
+			print("")
+		print('------------------')
+
+		count = 0
+		lineupcount = 1
+		print("Lineup")
+		for player in newlineup:
+			print(f"{lineupcount} {player['FirstName']} {player['LastName']}")
+			count += 1
+			lineupcount += 1
+
+		confirmchoice = input("Does this correct? (Y/n)")
+		if confirmchoice == "Y" or confirmchoice == "y":
+			confirm = False
+		else:
+			newlineup = []
+			selected = []
+			menuid = []
+			count = 0
+    	
+    		
+	return newlineup
 
 def extrabases(player):
 	# AGAINST RIGHT-HANDED PITCHERS
@@ -364,9 +478,10 @@ def defenseformation(player):
 
 	return defensearray
     
-def diceroll (bat, pitch, score, inning, outs, currentdefense):
+def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 	global pitchrolls, hitterrolls
 
+	infielddefense = 0
 	nocatch = True
 	catchflag = True
 	while nocatch:
@@ -374,8 +489,13 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 		print("")
 		print(lookup(basepath[0],"H","LastName"), lookup(basepath[1],"H","LastName"), lookup(basepath[2],"H","LastName"))
 
+		hold = holdchoice(pitch, basepath, score, oppscore, inning, outs, currentdefense)
+		if outs < 2:
+			infielddefense = infielddefensechoice(bat, pitch, basepath, score, oppscore, inning, hold)
+
+
 		if (basepath[0] > 0 and basepath[1] == 0) or (basepath[1] > 0 and basepath[2] == 0):
-			outs = stealing(outs,currentdefense)
+			outs = stealing(outs,currentdefense,hold)
 			if outs == 3:
 				return outs
 
@@ -493,7 +613,7 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "RBI")
 					print(hitlastname, "Home Run")
 				elif x > scope[3] and x <= scope[4]:
-					outs = gbA(bat, pitch, basepath, score, inning, outs)
+					outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
 					box_score(bat, pitch, basepath, "AB")
 					print(hitlastname, "GroundoutA")
 				elif x > scope[4] and x <= scope[5]:
@@ -507,7 +627,7 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "H")
 					print(hitlastname, "Triple")
 				elif x > scope[6] and x <= scope[7]:
-					outs, catchflag = xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense)
+					outs, catchflag = xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, infielddefense)
 					print(f"CatchFlag = {catchflag}")
 					if catchflag == True:
 						box_score(bat, pitch, basepath, "AB")
@@ -515,11 +635,11 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 				else:
 					x = random.randint(1, 1000)
 					if x >= 333:
-						outs = gbC(bat, pitch, basepath, score, inning, outs)
+						outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
 						box_score(bat, pitch, basepath, "AB")
 						print(lastname, "GroundoutC")
 					else:
-						outs = gbB(bat, pitch, basepath, score, inning, outs)
+						outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
 						box_score(bat, pitch, basepath, "AB")
 						print(lastname, "GroundoutB")
 		
@@ -527,6 +647,7 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 		
 		# HITTER CARD
 		else:
+			plusroll = random.randint(1,108)
 			#hitterrolls += 1
 			#rollresult = "H" + str(x)
 			#hitterrollslist.append(rollresult)
@@ -631,9 +752,15 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "RBI")
 					print(lastname, "Home Run")
 				elif x > scope[4] and x <= scope[5]:
-					outs = gbA(bat, pitch, basepath, score, inning, outs)
-					box_score(bat, pitch, basepath, "AB")
-					print(lastname, "GroundoutA")
+					if plusroll <= 6 and (hold or infielddefense > 0):
+						outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+						box_score(bat, pitch, basepath, "AB")
+						box_score(bat, pitch, basepath, "H")
+						print(lastname, "Single on +")
+					else:
+						outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
+						box_score(bat, pitch, basepath, "AB")
+						print(lastname, "GroundoutA")
 				elif x > scope[5] and x <= scope[6]:
 					outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
@@ -647,13 +774,25 @@ def diceroll (bat, pitch, score, inning, outs, currentdefense):
 				else:
 					x = random.randint(1, 1000)
 					if x <= 333:
-						outs = gbC(bat, pitch, basepath, score, inning, outs)
-						box_score(bat, pitch, basepath, "AB")
-						print(lastname, "GroundoutC")
+						if plusroll <= 6 and (hold or infielddefense > 0):
+							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "H")
+							print(lastname, "Single on +")
+						else:
+							outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
+							box_score(bat, pitch, basepath, "AB")
+							print(lastname, "GroundoutC")
 					else:
-						outs = gbB(bat, pitch, basepath, score, inning, outs)
-						box_score(bat, pitch, basepath, "AB")
-						print(lastname, "GroundoutB")
+						if plusroll <= 6 and (hold or infielddefense > 0):
+							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "H")
+							print(lastname, "Single on +")
+						else:
+							outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
+							box_score(bat, pitch, basepath, "AB")
+							print(lastname, "GroundoutB")
 
 		if catchflag == True:
 			nocatch = False
@@ -866,7 +1005,7 @@ def walkhbp(bat, pitch, basepath, score, inning):
 	else:
 		basepath[0] = bat['ID']
 
-def stealing(outs, currentdefense):
+def stealing(outs, currentdefense, hold):
 	#Stealing
 	if basepath[0] > 0 and basepath[1] == 0:
 		for y in currentdefense:
@@ -899,8 +1038,12 @@ def stealing(outs, currentdefense):
 			        dicenumbers.append(int(part))
 			#print(dicenumbers)
 
-			tostealfirst = int(paramfirst) - int(pitchcatch) - 2
-			tostealsecond = int(paramsecond) - int(pitchcatch) - 4
+			if hold:
+				tostealfirst = int(paramfirst) - int(pitchcatch) - 2
+				tostealsecond = int(paramsecond) - int(pitchcatch) - 4
+			else:
+				tostealfirst = int(paramfirst) - int(pitchcatch)
+				tostealsecond = int(paramsecond) - int(pitchcatch)
 
 
 			if tostealfirst >= 14 or tostealsecond >=14:
@@ -948,12 +1091,14 @@ def stealing(outs, currentdefense):
 					dicenumbers.append(int(part))
 			#print(dicenumbers)
 
-			tostealsecond = int(paramsecond) - int(pitchcatch) - 4
-
+			if hold:
+				tostealsecond = int(paramsecond) - int(pitchcatch) - 4
+			else:
+				tostealsecond = int(paramsecond) - int(pitchcatch)
 
 			if tostealsecond >= 14:
 				dtwenty = random.randint(1, 20)
-				print(f"D20:{dtwenty} - StealNum:{tostealfirst}")
+				print(f"D20:{dtwenty} - StealNum:{tostealsecond}")
 				if dtwenty <= tostealfirst:
 					basepath[2] = basepath[1]
 					basepath[1] = 0
@@ -966,20 +1111,64 @@ def stealing(outs, currentdefense):
 					#print(lookup(basepath[0],"H", "LastName"), lookup(basepath[1],"H", "LastName"), lookup(basepath[2],"H", "LastName"))
 	return outs
 
-def gbC(bat, pitch, basepath, score, inning, outs):
+def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
+	#Results
+	#0 - Infield Back
+	#1 - Infield In
+	#2 - Corners In
+	cornerd = random.randint(1,10)
+	#1-5 = 2b/ss
+	#6-10 = 3b/1b/p/c
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
-		runscored(basepath[2], score, inning)
-		basepath[2] = basepath[1]
-		basepath[1] = basepath[0]
-		basepath[0] = 0
+		if infielddefense == 0:
+			runscored(basepath[2], score, inning)
+			basepath[2] = basepath[1]
+			basepath[1] = basepath[0]
+			basepath[0] = 0
+		elif infielddefense == 1:
+			basepath[2] = basepath[1]
+			basepath[1] = basepath[0]
+			basepath[0] = bat["ID"]
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[2] = basepath[1]
+				basepath[1] = basepath[0]
+				basepath[0] = 0
+			else:
+				basepath[2] = basepath[1]
+				basepath[1] = basepath[0]
+				basepath[0] = bat["ID"]
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
-		runscored(basepath[2], score, inning)
-		basepath[1] = basepath[0]
-		basepath[0] = 0
+		if infielddefense == 0:
+			runscored(basepath[2], score, inning)
+			basepath[1] = basepath[0]
+			basepath[0] = 0
+		elif infielddefense == 1:
+			basepath[1] = basepath[0]
+			basepath[0] = 0
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[1] = basepath[0]
+				basepath[0] = 0
+			else:
+				basepath[1] = basepath[0]
+				basepath[0] = 0
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
-		runscored(basepath[2], score, inning)
-		basepath[2] = basepath[1]
-		basepath[1] = 0
+		if infielddefense == 0:
+			runscored(basepath[2], score, inning)
+			basepath[2] = basepath[1]
+			basepath[1] = 0
+		elif infielddefense == 1:
+			basepath[0] = 0
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[2] = basepath[1]
+				basepath[1] = 0
+			else:
+				basepath[0] = 0
 	elif basepath[2] == 0 and basepath[1] > 0 and basepath[0] > 0:
 		basepath[2] = basepath[1]
 		basepath[1] = basepath[0]
@@ -997,20 +1186,72 @@ def gbC(bat, pitch, basepath, score, inning, outs):
 
 	return outs
 
-def gbB(bat, pitch, basepath, score, inning, outs):
+def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
+	#Results
+	#0 - Infield Back
+	#1 - Infield In
+	#2 - Corners In
+	cornerd = random.randint(1,10)
+	#1-5 = 2b/ss
+	#6-10 = 3b/1b/p/c
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
-		runscored(basepath[2], score, inning)
-		basepath[2] = basepath[1]
-		basepath[1] = 0
-		basepath[0] = bat["ID"]
+		if infielddefense == 0:
+			runscored(basepath[2], score, inning)
+			basepath[2] = basepath[1]
+			basepath[1] = 0
+			basepath[0] = bat["ID"]
+		elif infielddefense == 1:
+			basepath[2] = basepath[1]
+			basepath[1] = basepath[0]
+			basepath[0] = bat["ID"]
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[2] = basepath[1]
+				basepath[1] = 0
+				basepath[0] = bat["ID"]
+			else:
+				basepath[2] = basepath[1]
+				basepath[1] = basepath[0]
+				basepath[0] = bat["ID"]
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
-		runscored(basepath[2], score, inning)
-		basepath[2] = 0
-		basepath[0] = bat["ID"]
+		if infielddefense == 0:
+			runscored(basepath[2], score, inning)
+			basepath[2] = 0
+			basepath[0] = bat["ID"]
+		elif infielddefense == 1:
+			basepath[2] = 0
+			basepath[1] = basepath[0]
+			basepath[0] = bat["ID"]
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[2] = 0
+				basepath[0] = bat["ID"]
+			else:
+				basepath[2] = 0
+				basepath[1] = basepath[0]
+				basepath[0] = bat["ID"]
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
-		runscored(basepath[2], score, inning)
-		basepath[2] = 0
-		basepath[0] = bat["ID"]
+		if infielddefense == 0:
+			runscored(basepath[2], score, inning)
+			basepath[2] = basepath[1]
+			basepath[1] = 0
+			basepath[0] = bat["ID"]
+		elif infielddefense == 1:
+			basepath[2] = basepath[1]
+			basepath[1] = 0
+			basepath[0] = bat["ID"]
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[2] = basepath[1]
+				basepath[1] = 0
+				basepath[0] = bat["ID"]
+			else:
+				basepath[2] = basepath[1]
+				basepath[1] = 0
+				basepath[0] = bat["ID"]
 	elif basepath[2] == 0 and basepath[1] > 0 and basepath[0] > 0:
 		basepath[2] = basepath[1]
 		basepath[1] = 0
@@ -1025,26 +1266,83 @@ def gbB(bat, pitch, basepath, score, inning, outs):
 
 	return outs
 
-def gbA(bat, pitch, basepath, score, inning, outs):
+def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
+	#Results
+	#0 - Infield Back
+	#1 - Infield In
+	#2 - Corners In
+	cornerd = random.randint(1,10)
+	#1-5 = 2b/ss
+	#6-10 = 3b/1b/p/c
 	dp = False
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
-		if outs == 0:
+		if outs == 0 and infielddefense == 0:
 			runscored(basepath[2], score, inning)
 			basepath[2] = basepath[1]
 			basepath[1] = 0
 			basepath[0] = 0
 			dp = True
+		elif infielddefense == 1:
+			basepath[2] = basepath[1]
+			basepath[1] = basepath[0]
+			basepath[0] = bat["ID"]
+			dp = False
+		elif infielddefense == 2:
+			if cornerd <= 5 and outs == 0:
+				runscored(basepath[2], score, inning)
+				basepath[2] = basepath[1]
+				basepath[1] = 0
+				basepath[0] = 0
+				dp = True
+			elif cornerd > 5 and outs == 0:
+				basepath[2] = basepath[1]
+				basepath[1] = basepath[0]
+				basepath[0] = bat["ID"]
+				dp = False
+			else:
+				outs = 3
+		else:
+			outs = 3
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
-		if outs == 0:
+		if outs == 0 and infielddefense == 0:
 			runscored(basepath[2], score, inning)
 			basepath[2] = 0
 			basepath[1] = 0
 			basepath[0] = 0
 			dp = True
+		elif infielddefense == 1:
+			basepath[2] = 0
+			basepath[1] = basepath[0]
+			basepath[0] = bat["ID"]
+			dp = False
+		elif infielddefense == 2:
+			if cornerd <= 5 and outs == 0:
+				runscored(basepath[2], score, inning)
+				basepath[2] = 0
+				basepath[1] = 0
+				basepath[0] = 0
+				dp = True
+			elif cornerd > 5 and outs == 0:
+				basepath[2] = basepath[1]
+				basepath[1] = basepath[0]
+				basepath[0] = bat["ID"]
+				dp = False
+			else:
+				outs = 3
+		else:
+			outs = 3
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
-		if outs < 3:
+		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
 			basepath[2] = 0
+		elif infielddefense == 1:
+			basepath[0] = 0
+		else:
+			if cornerd <= 5:
+				runscored(basepath[2], score, inning)
+				basepath[2] = 0
+			else:
+				basepath[0] = 0
 	elif basepath[2] == 0 and basepath[1] > 0 and basepath[0] > 0:
 		if outs == 0:
 			basepath[2] = basepath[1]
@@ -1063,6 +1361,9 @@ def gbA(bat, pitch, basepath, score, inning, outs):
 		outs += 2
 	else:
 		outs += 1
+
+	if outs > 3:
+		outs = 3
 
 	return outs
 
@@ -1096,7 +1397,7 @@ def pbwp(bat, pitch, basepath, score, inning, outs):
 
 	return outs
 
-def xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense):
+def xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, infielddefense):
 	catchflag = True
 	#positionshort = bat['Postion'].lower()
 	x = random.randint(1, 30)
@@ -1241,11 +1542,11 @@ def xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense):
 		else:
 			triple(bat, pitch, basepath, score, inning)
 	elif "gbA" in result:
-		outs = gbA(bat, pitch, basepath, score, inning, outs)
+		outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
 	elif "gbB" in result:
-		outs = gbB(bat, pitch, basepath, score, inning, outs)
+		outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
 	elif "gbC" in result:
-		outs = gbC(bat, pitch, basepath, score, inning, outs)
+		outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
 	elif ("pb" in result) or ("wp" in result):
 		outs = pbwp(bat, pitch, basepath, score, inning, outs) 
 		catchflag = False
@@ -1288,6 +1589,91 @@ def box_score(bat, pitch, basepath, category):
 				y[category] += 1
 				print(f"{y['FirstName']} {y['LastName']} - {category}: {y[category]}")
 				return
+
+def holdchoice(pitch, basepath, score, oppscore, inning, outs, currentdefense):
+	for y in currentdefense:
+		if y['Position'] in "p":
+			pitchnum = int(y['Arm'])
+		if y['Position'] in "c":
+			catchnum = int(y['Arm'])
+	pitchcatch = pitchnum + catchnum
+	steal = lookup(basepath[0], "H", "s_stealing")
+
+	#tostealfirst = int(paramfirst) - int(pitchcatch) - 2
+	#tostealsecond = int(paramsecond) - int(pitchcatch) - 4
+
+	if basepath[0] > 0 and basepath[1] == 0:
+		steal = lookup(basepath[0], "H", "s_stealing")
+		if "*" in steal:
+			stealary = steal.split("/")
+			firstnum = stealary[0]
+			firstnum = firstnum.replace("*","")
+
+			paramsplitary = steal.split("(")
+			paramsplit = paramsplitary[1].split("-")
+			paramfirst = paramsplit[0]
+			paramsecond = paramsplit[1].replace(")","")
+
+			tostealfirst = int(paramfirst) - int(pitchcatch) - 2
+
+			if tostealfirst > 13 and (inning != 9 and (sum(score) - sum(oppscore) > 1)):
+				return True
+			else:
+				return False
+
+	elif basepath[1] > 0 and basepath[2] == 0:
+		steal = lookup(basepath[1], "H", "s_stealing")
+
+		if "*" in steal:
+			stealary = steal.split("/")
+			firstnum = stealary[0]
+			firstnum = firstnum.replace("*","")
+
+			paramsplitary = steal.split("(")
+			paramsplit = paramsplitary[1].split("-")
+			paramfirst = paramsplit[0]
+			paramsecond = paramsplit[1].replace(")","")
+
+			tostealsecond = int(paramsecond) - int(pitchcatch) - 4
+
+			if tostealsecond > 13 and outs < 2 and (inning != 9 and (sum(score) - sum(oppscore) > 1)):
+				return True
+			else:
+				return False
+
+	else:
+		return False
+
+def infielddefensechoice(bat, pitch, basepath, score, oppscore, inning, hold):
+	#Results
+	#0 - Infield Back
+	#1 - Infield In
+	#2 - Corners In
+	result = 0
+	x = random.randint(1,100)
+	if basepath[2] > 0 and basepath[1] == 0:
+		if (inning > 5 or (x <= 10)) and ((sum(score) - sum(oppscore)) <= 2 or (sum(oppscore) - sum(score)) <= 3):
+			if hold:
+				return 2
+			else:
+				return 1
+		elif hold and x <= 30:
+			return 0
+		elif hold and x > 30:
+			return 2
+		else:
+			return 0
+	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
+		if (inning > 5 or (x <= 10)) and ((sum(score) - sum(oppscore)) <= 2 or (sum(oppscore) - sum(score)) <= 3):
+			return 1
+		else:
+			return 0
+
+	return 0
+
+
+
+
 
 #print(data[0]['FirstName'] + ' ' + data[0]['LastName'])
 #print(data[0]['s_mlbteam'][1])        # Gotham Knights
@@ -1345,8 +1731,8 @@ for x in awaydata:
 	x['Position'] = ""
 	x = extrabases(x)
 
-homelineup = getlineup(homedata, homelineup, awaypitcher['Throws'], awaypitcher['s_bal'])
-awaylineup = getlineup(awaydata, awaylineup, homepitcher['Throws'], homepitcher['s_bal'])
+homelineup = getlineup(homedata, homelineup, awaypitcher['FirstName'], awaypitcher['LastName'], awaypitcher['Throws'], awaypitcher['s_bal'])
+awaylineup = getlineup(awaydata, awaylineup, homepitcher['FirstName'], homepitcher['LastName'], homepitcher['Throws'], homepitcher['s_bal'])
 #homelineup = []
 count = 0
 while count < 9:
@@ -1452,7 +1838,7 @@ while inning < 10:
 	print("-----------")
 	current_defense = home_defense
 	while outs < 3:
-		outs = diceroll(awaylineup[awaycount], homepitcher, awayscore, inning, outs, current_defense)
+		outs = diceroll(awaylineup[awaycount], homepitcher, awayscore, homescore, inning, outs, current_defense)
 		awaycount = awaycount + 1
 		if awaycount == 9:
 			awaycount = 0
@@ -1464,7 +1850,7 @@ while inning < 10:
 	print("-----------")
 	current_defense = away_defense
 	while outs < 3:
-		outs = diceroll(homelineup[homecount], awaypitcher, homescore, inning, outs, current_defense)
+		outs = diceroll(homelineup[homecount], awaypitcher, homescore, awayscore, inning, outs, current_defense)
 		homecount = homecount + 1
 		if homecount == 9:
 			homecount = 0

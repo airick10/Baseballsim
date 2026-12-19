@@ -478,8 +478,8 @@ def defenseformation(player):
 
 	return defensearray
     
-def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
-	global pitchrolls, hitterrolls
+def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense, tired):
+	global pitchrolls, hitterrolls, tiredhits
 
 	infielddefense = 0
 	nocatch = True
@@ -500,6 +500,10 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 				return outs
 
 		hitlastname = bat['LastName']
+		if tired:
+			tiredroll = random.randint(1, 108)
+		else:
+			tiredroll = 109
 		x = random.randint(1, 108)
 		# PITCHER CARD
 		if random.randint(1,1000) <= 500:
@@ -572,6 +576,7 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "H")
 					box_score(bat, pitch, basepath, "HR")
 					box_score(bat, pitch, basepath, "RBI")
+					tiredhits += 1
 					print(hitlastname, "*Home Run")
 				else:
 					box_score(bat, pitch, basepath, score, inning)
@@ -583,6 +588,7 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					outs = single(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(hitlastname, "*Single")
 				else:
 					box_score(bat, pitch, basepath, "AB")
@@ -599,11 +605,13 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 				elif x > scope[0] and x <= scope[1]:
 					box_score(bat, pitch, basepath, "BB")
 					walkhbp(bat, pitch, basepath, score, inning)
+					tiredhits += 1
 					print(hitlastname, "Walk")
 				elif x > scope[1] and x <= scope[2]:
 					outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(hitlastname, "Single")
 				elif x > scope[2] and x <= scope[3]:
 					homerun(bat, pitch, basepath, score, inning)
@@ -611,20 +619,30 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "H")
 					box_score(bat, pitch, basepath, "HR")
 					box_score(bat, pitch, basepath, "RBI")
+					tiredhits += 1
 					print(hitlastname, "Home Run")
 				elif x > scope[3] and x <= scope[4]:
-					outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
-					box_score(bat, pitch, basepath, "AB")
-					print(hitlastname, "GroundoutA")
+					if tiredroll <= 11:
+						outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+						box_score(bat, pitch, basepath, "AB")
+						box_score(bat, pitch, basepath, "H")
+						tiredhits += 1
+						print(lastname, "Single - Tired Pitcher")
+					else:
+						outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
+						box_score(bat, pitch, basepath, "AB")
+						print(hitlastname, "GroundoutA")
 				elif x > scope[4] and x <= scope[5]:
 					outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(hitlastname, "Double")
 				elif x > scope[5] and x <= scope[6]:
 					triple(bat, pitch, basepath, score, inning)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(hitlastname, "Triple")
 				elif x > scope[6] and x <= scope[7]:
 					outs, catchflag = xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, infielddefense)
@@ -635,13 +653,27 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 				else:
 					x = random.randint(1, 1000)
 					if x >= 333:
-						outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
-						box_score(bat, pitch, basepath, "AB")
-						print(lastname, "GroundoutC")
+						if tiredroll <= 11:
+							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "H")
+							tiredhits += 1
+							print(lastname, "Single - Tired Pitcher")
+						else:
+							outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
+							box_score(bat, pitch, basepath, "AB")
+							print(lastname, "GroundoutC")
 					else:
-						outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
-						box_score(bat, pitch, basepath, "AB")
-						print(lastname, "GroundoutB")
+						if tiredroll <= 11:
+							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "H")
+							tiredhits += 1
+							print(lastname, "Single - Tired Pitcher")
+						else:
+							outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
+							box_score(bat, pitch, basepath, "AB")
+							print(lastname, "GroundoutB")
 		
 			#print(lookup(pitch["ID"], "P"))
 		
@@ -709,6 +741,7 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "H")
 					box_score(bat, pitch, basepath, "HR")
 					box_score(bat, pitch, basepath, "RBI")
+					tiredhits += 1
 					print(lastname, "*Home Run")
 				else:
 					box_score(bat, pitch, basepath, "AB")
@@ -720,6 +753,7 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					outs = single(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(lastname, "*Single")
 				else:
 					box_score(bat, pitch, basepath, "AB")
@@ -735,14 +769,17 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 				elif x > scope[0] and x <= scope[1]:
 					walkhbp(bat, pitch, basepath, score, inning)
 					box_score(bat, pitch, basepath, "BB")
+					tiredhits += 1
 					print(lastname, "Walk")
 				elif x > scope[1] and x <= scope[2]:
 					outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(lastname, "Single")
 				elif x > scope[2] and x <= scope[3]:
 					walkhbp(bat, pitch, basepath, score, inning)
+					tiredhits += 1
 					print(lastname, "Hit by Pitch")
 				elif x > scope[3] and x <= scope[4]:
 					homerun(bat, pitch, basepath, score, inning)
@@ -750,12 +787,14 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					box_score(bat, pitch, basepath, "H")
 					box_score(bat, pitch, basepath, "HR")
 					box_score(bat, pitch, basepath, "RBI")
+					tiredhits += 1
 					print(lastname, "Home Run")
 				elif x > scope[4] and x <= scope[5]:
 					if plusroll <= 6 and (hold or infielddefense > 0):
 						outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 						box_score(bat, pitch, basepath, "AB")
 						box_score(bat, pitch, basepath, "H")
+						tiredhits += 1
 						print(lastname, "Single on +")
 					else:
 						outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
@@ -765,11 +804,13 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 					outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(lastname, "Double")
 				elif x > scope[6] and x <= scope[7]:
 					triple(bat, pitch, basepath, score, inning)
 					box_score(bat, pitch, basepath, "AB")
 					box_score(bat, pitch, basepath, "H")
+					tiredhits += 1
 					print(lastname, "Triple")
 				else:
 					x = random.randint(1, 1000)
@@ -778,6 +819,7 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 							box_score(bat, pitch, basepath, "AB")
 							box_score(bat, pitch, basepath, "H")
+							tiredhits += 1
 							print(lastname, "Single on +")
 						else:
 							outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
@@ -788,6 +830,7 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense):
 							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
 							box_score(bat, pitch, basepath, "AB")
 							box_score(bat, pitch, basepath, "H")
+							tiredhits += 1
 							print(lastname, "Single on +")
 						else:
 							outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
@@ -1099,7 +1142,7 @@ def stealing(outs, currentdefense, hold):
 			if tostealsecond >= 14:
 				dtwenty = random.randint(1, 20)
 				print(f"D20:{dtwenty} - StealNum:{tostealsecond}")
-				if dtwenty <= tostealfirst:
+				if dtwenty <= tostealsecond:
 					basepath[2] = basepath[1]
 					basepath[1] = 0
 					print("Stole Third Base")
@@ -1398,6 +1441,8 @@ def pbwp(bat, pitch, basepath, score, inning, outs):
 	return outs
 
 def xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, infielddefense):
+	global tiredhits
+
 	catchflag = True
 	#positionshort = bat['Postion'].lower()
 	x = random.randint(1, 30)
@@ -1524,21 +1569,28 @@ def xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, i
 	if "SI" in result:
 		if result.count("*") == 1:
 			outs = single(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
+			tiredhits += 1
 		else:
 			outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			tiredhits += 1
 	elif "DO" in result:
 		if result.count("*") == 3:
 			outs = double(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
+			tiredhits += 1
 		else:
 			outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			tiredhits += 1
 	elif "TR" in result:
 		triple(bat, pitch, basepath, score, inning)
+		tiredhits += 1
 	elif "e" in result:
 		print("Error Check")
 		if result[1:2] == "1":
 			outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			tiredhits += 1
 		elif result[1:2] == "2":
 			outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			tiredhits += 1
 		else:
 			triple(bat, pitch, basepath, score, inning)
 	elif "gbA" in result:
@@ -1562,6 +1614,14 @@ def runscored(runner, score, inning):
 	trueinning = inning - 1
 	score[trueinning] = score[trueinning] + 1
 	box_score(runner,"0","0","R")
+
+def endurancecheck(endurance):
+	inningary = endurance.split("S(")
+	if "*" in inningary[1]:
+		secondnum = inningary[1].split("*)")
+	else:
+		secondnum = inningary[1].split(")") 
+	return int(secondnum[0])	
 
 def box_score(bat, pitch, basepath, category):
 	if category == "R":
@@ -1731,15 +1791,17 @@ for x in awaydata:
 	x['Position'] = ""
 	x = extrabases(x)
 
-homelineup = getlineup(homedata, homelineup, awaypitcher['FirstName'], awaypitcher['LastName'], awaypitcher['Throws'], awaypitcher['s_bal'])
-awaylineup = getlineup(awaydata, awaylineup, homepitcher['FirstName'], homepitcher['LastName'], homepitcher['Throws'], homepitcher['s_bal'])
+#homelineup = getlineup(homedata, homelineup, awaypitcher['FirstName'], awaypitcher['LastName'], awaypitcher['Throws'], awaypitcher['s_bal'])
+#awaylineup = getlineup(awaydata, awaylineup, homepitcher['FirstName'], homepitcher['LastName'], homepitcher['Throws'], homepitcher['s_bal'])
+homelineup = getlineup_json(homedata, homelineup, awaypitcher['Throws'], awaypitcher['s_bal'])
+awaylineup = getlineup_json(awaydata, awaylineup, homepitcher['Throws'], homepitcher['s_bal'])
 #homelineup = []
 count = 0
 while count < 9:
 	homelineup.append(homedata[count])
 	awaylineup.append(awaydata[count])
-	hometemplate = {"ID": homelineup[count]['ID'], "FirstName": homelineup[count]['FirstName'], "LastName": homelineup[count]['LastName'], "AB": 0, "H": 0, "R": 0, "RBI": 0, "HR": 0, "2B": 0, "3B": 0, "SB": 0, "CS": 0, "E": 0, "BB": 0, "SO": 0}
-	awaytemplate = {"ID": awaylineup[count]['ID'], "FirstName": awaylineup[count]['FirstName'], "LastName": awaylineup[count]['LastName'], "AB": 0, "H": 0, "R": 0, "RBI": 0, "HR": 0, "2B": 0, "3B": 0, "SB": 0, "CS": 0, "E": 0, "BB": 0, "SO": 0}
+	hometemplate = {"ID": homelineup[count]['ID'], "FirstName": homelineup[count]['FirstName'], "LastName": homelineup[count]['LastName'], "pinch": 0, "pinchposition": 0, "AB": 0, "H": 0, "R": 0, "RBI": 0, "HR": 0, "2B": 0, "3B": 0, "SB": 0, "CS": 0, "E": 0, "BB": 0, "SO": 0}
+	awaytemplate = {"ID": awaylineup[count]['ID'], "FirstName": awaylineup[count]['FirstName'], "LastName": awaylineup[count]['LastName'], "pinch": 0, "pinchposition": 0, "AB": 0, "H": 0, "R": 0, "RBI": 0, "HR": 0, "2B": 0, "3B": 0, "SB": 0, "CS": 0, "E": 0, "BB": 0, "SO": 0}
 	home_hitting_box.append(hometemplate)
 	away_hitting_box.append(awaytemplate)
 	count = count + 1
@@ -1823,13 +1885,20 @@ while count < 10:
 print("SP",awaypitcher['FirstName'],awaypitcher['LastName'])
 
 
+print(homepitcher)
+print(awaypitcher)
 outs = 0
 inning = 1
 awaycount = 0
 homecount = 0
+tiredhits = 0
 homescore = [0,0,0,0,0,0,0,0,0]
 awayscore = [0,0,0,0,0,0,0,0,0]
+homepitchertired = False
+awaypitchertired = False
 while inning < 10:
+
+	enduranceinning = endurancecheck(homepitcher['s_endurance'])
 
 	basepath=[0,0,0]
 	outs = 0
@@ -1838,11 +1907,16 @@ while inning < 10:
 	print("-----------")
 	current_defense = home_defense
 	while outs < 3:
-		outs = diceroll(awaylineup[awaycount], homepitcher, awayscore, homescore, inning, outs, current_defense)
+		if enduranceinning >= inning and tiredhits >= 3:
+			homepitchertired = True
+		outs = diceroll(awaylineup[awaycount], homepitcher, awayscore, homescore, inning, outs, current_defense, homepitchertired)
 		awaycount = awaycount + 1
 		if awaycount == 9:
 			awaycount = 0
-	
+	tiredhits = 0
+
+	enduranceinning = endurancecheck(awaypitcher['s_endurance'])
+
 	basepath=[0,0,0]
 	outs = 0
 	print("")
@@ -1850,15 +1924,21 @@ while inning < 10:
 	print("-----------")
 	current_defense = away_defense
 	while outs < 3:
-		outs = diceroll(homelineup[homecount], awaypitcher, homescore, awayscore, inning, outs, current_defense)
+		if enduranceinning >= inning and tiredhits >= 3:
+			awaypitchertired = True
+		outs = diceroll(homelineup[homecount], awaypitcher, homescore, awayscore, inning, outs, current_defense, awaypitchertired)
 		homecount = homecount + 1
 		if homecount == 9:
 			homecount = 0
+	tiredhits = 0
 			
 	inning = inning + 1
 			
 		
 #108 dice chances
+print (home_hitting_box)
+print (away_hitting_box)
+
 
 print("")
 print("----------------------------------------------------")

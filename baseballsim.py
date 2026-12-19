@@ -572,26 +572,31 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense, tired):
 			if diamondx <= diamond:
 				if random.randint(1,20) < 11:
 					homerun(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
-					box_score(bat, pitch, basepath, "HR")
-					box_score(bat, pitch, basepath, "RBI")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "HR", "hitter")
+					box_score(bat, pitch, basepath, "RBI", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
+					box_score(bat, pitch, basepath, "HR", "pitcher")
 					tiredhits += 1
 					print(hitlastname, "*Home Run")
 				else:
-					box_score(bat, pitch, basepath, score, inning)
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "IP", "pitcher")
 					print(hitlastname, "*Fly Out")
 					outs += 1
 				diamondcheck = False
 			elif diamondx < (diamond + 8) and diamondx > diamond:
 				if random.randint(1,20) < 11:
 					outs = single(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(hitlastname, "*Single")
 				else:
-					box_score(bat, pitch, basepath, "AB")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "IP", "pitcher")
 					print(hitlastname, "*Lineout")
 					outs += 1
 				diamondcheck = False
@@ -599,80 +604,95 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense, tired):
 		
 			if diamondcheck:
 				if x > 0 and x <= scope[0]:
-					box_score(bat, pitch, basepath, "AB")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "IP", "pitcher")
+					box_score(bat, pitch, basepath, "K", "pitcher")
 					print(hitlastname, "Strikeout")
 					outs += 1
 				elif x > scope[0] and x <= scope[1]:
-					box_score(bat, pitch, basepath, "BB")
+					box_score(bat, pitch, basepath, "BB", "hitter")
+					box_score(bat, pitch, basepath, "BB", "pitcher")
 					walkhbp(bat, pitch, basepath, score, inning)
 					tiredhits += 1
 					print(hitlastname, "Walk")
 				elif x > scope[1] and x <= scope[2]:
 					outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(hitlastname, "Single")
 				elif x > scope[2] and x <= scope[3]:
 					homerun(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
-					box_score(bat, pitch, basepath, "HR")
-					box_score(bat, pitch, basepath, "RBI")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "HR", "hitter")
+					box_score(bat, pitch, basepath, "RBI", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
+					box_score(bat, pitch, basepath, "HR", "pitcher")
 					tiredhits += 1
 					print(hitlastname, "Home Run")
 				elif x > scope[3] and x <= scope[4]:
 					if tiredroll <= 11:
 						outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-						box_score(bat, pitch, basepath, "AB")
-						box_score(bat, pitch, basepath, "H")
+						box_score(bat, pitch, basepath, "AB", "hitter")
+						box_score(bat, pitch, basepath, "H", "hitter")
+						box_score(bat, pitch, basepath, "H", "pitcher")
 						tiredhits += 1
 						print(lastname, "Single - Tired Pitcher")
 					else:
 						outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
-						box_score(bat, pitch, basepath, "AB")
+						box_score(bat, pitch, basepath, "AB", "hitter")
+						box_score(bat, pitch, basepath, "IP", "pitcher")
 						print(hitlastname, "GroundoutA")
 				elif x > scope[4] and x <= scope[5]:
 					outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(hitlastname, "Double")
 				elif x > scope[5] and x <= scope[6]:
 					triple(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(hitlastname, "Triple")
 				elif x > scope[6] and x <= scope[7]:
 					outs, catchflag = xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, infielddefense)
 					print(f"CatchFlag = {catchflag}")
 					if catchflag == True:
-						box_score(bat, pitch, basepath, "AB")
+						box_score(bat, pitch, basepath, "AB", "hitter")
+						box_score(bat, pitch, basepath, "IP", "pitcher")
 					print(hitlastname, "Defense X Chart")
 				else:
 					x = random.randint(1, 1000)
 					if x >= 333:
 						if tiredroll <= 11:
 							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-							box_score(bat, pitch, basepath, "AB")
-							box_score(bat, pitch, basepath, "H")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "H", "hitter")
+							box_score(bat, pitch, basepath, "H", "pitcher")
 							tiredhits += 1
 							print(lastname, "Single - Tired Pitcher")
 						else:
 							outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
-							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "IP", "pitcher")
 							print(lastname, "GroundoutC")
 					else:
 						if tiredroll <= 11:
 							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-							box_score(bat, pitch, basepath, "AB")
-							box_score(bat, pitch, basepath, "H")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "H", "hitter")
+							box_score(bat, pitch, basepath, "H", "pitcher")
 							tiredhits += 1
 							print(lastname, "Single - Tired Pitcher")
 						else:
 							outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
-							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "IP", "pitcher")
 							print(lastname, "GroundoutB")
 		
 			#print(lookup(pitch["ID"], "P"))
@@ -737,44 +757,53 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense, tired):
 			if diamondx <= diamond:
 				if random.randint(1,20) < 11:
 					homerun(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
-					box_score(bat, pitch, basepath, "HR")
-					box_score(bat, pitch, basepath, "RBI")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "HR", "hitter")
+					box_score(bat, pitch, basepath, "RBI", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
+					box_score(bat, pitch, basepath, "HR", "pitcher")
 					tiredhits += 1
 					print(lastname, "*Home Run")
 				else:
-					box_score(bat, pitch, basepath, "AB")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "IP", "pitcher")
 					print(lastname, "*Fly Out")
 					outs += 1
 				diamondcheck = False
 			elif diamondx < (diamond + 8) and diamondx > diamond:
 				if random.randint(1,20) < 11:
 					outs = single(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(lastname, "*Single")
 				else:
-					box_score(bat, pitch, basepath, "AB")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "IP", "pitcher")
 					print(lastname, "*Groundout")
 					outs += 1
 				diamondcheck = False
 		
 			if diamondcheck:
 				if x > 0 and x <= scope[0]:
-					box_score(bat, pitch, basepath, "AB")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "IP", "pitcher")
+					box_score(bat, pitch, basepath, "K", "pitcher")
 					print(lastname, "Strikeout")
 					outs += 1
 				elif x > scope[0] and x <= scope[1]:
 					walkhbp(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "BB")
+					box_score(bat, pitch, basepath, "BB", "hitter")
+					box_score(bat, pitch, basepath, "BB", "pitcher")
 					tiredhits += 1
 					print(lastname, "Walk")
 				elif x > scope[1] and x <= scope[2]:
 					outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(lastname, "Single")
 				elif x > scope[2] and x <= scope[3]:
@@ -783,33 +812,39 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense, tired):
 					print(lastname, "Hit by Pitch")
 				elif x > scope[3] and x <= scope[4]:
 					homerun(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
-					box_score(bat, pitch, basepath, "HR")
-					box_score(bat, pitch, basepath, "RBI")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "HR", "hitter")
+					box_score(bat, pitch, basepath, "RBI", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
+					box_score(bat, pitch, basepath, "HR", "pitcher")
 					tiredhits += 1
 					print(lastname, "Home Run")
 				elif x > scope[4] and x <= scope[5]:
 					if plusroll <= 6 and (hold or infielddefense > 0):
 						outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-						box_score(bat, pitch, basepath, "AB")
-						box_score(bat, pitch, basepath, "H")
+						box_score(bat, pitch, basepath, "AB", "hitter")
+						box_score(bat, pitch, basepath, "H", "hitter")
+						box_score(bat, pitch, basepath, "H", "pitcher")
 						tiredhits += 1
 						print(lastname, "Single on +")
 					else:
 						outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
-						box_score(bat, pitch, basepath, "AB")
+						box_score(bat, pitch, basepath, "AB", "hitter")
+						box_score(bat, pitch, basepath, "IP", "pitcher")
 						print(lastname, "GroundoutA")
 				elif x > scope[5] and x <= scope[6]:
 					outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(lastname, "Double")
 				elif x > scope[6] and x <= scope[7]:
 					triple(bat, pitch, basepath, score, inning)
-					box_score(bat, pitch, basepath, "AB")
-					box_score(bat, pitch, basepath, "H")
+					box_score(bat, pitch, basepath, "AB", "hitter")
+					box_score(bat, pitch, basepath, "H", "hitter")
+					box_score(bat, pitch, basepath, "H", "pitcher")
 					tiredhits += 1
 					print(lastname, "Triple")
 				else:
@@ -817,24 +852,28 @@ def diceroll (bat, pitch, score, oppscore, inning, outs, currentdefense, tired):
 					if x <= 333:
 						if plusroll <= 6 and (hold or infielddefense > 0):
 							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-							box_score(bat, pitch, basepath, "AB")
-							box_score(bat, pitch, basepath, "H")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "H", "hitter")
+							box_score(bat, pitch, basepath, "H", "pitcher")
 							tiredhits += 1
 							print(lastname, "Single on +")
 						else:
 							outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
-							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "IP", "pitcher")
 							print(lastname, "GroundoutC")
 					else:
 						if plusroll <= 6 and (hold or infielddefense > 0):
 							outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
-							box_score(bat, pitch, basepath, "AB")
-							box_score(bat, pitch, basepath, "H")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "H", "hitter")
+							box_score(bat, pitch, basepath, "H", "pitcher")
 							tiredhits += 1
 							print(lastname, "Single on +")
 						else:
 							outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
-							box_score(bat, pitch, basepath, "AB")
+							box_score(bat, pitch, basepath, "AB", "hitter")
+							box_score(bat, pitch, basepath, "IP", "pitcher")
 							print(lastname, "GroundoutB")
 
 		if catchflag == True:
@@ -850,6 +889,8 @@ def single(bat, pitch, basepath, onetick, score, inning, outs, batside, currentd
 	if x <= 333 or onetick:
 		if basepath[2] > 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 		if basepath[1] > 0:
 			basepath[2] = basepath[1]
@@ -862,9 +903,13 @@ def single(bat, pitch, basepath, onetick, score, inning, outs, batside, currentd
 	elif x > 333 and x <= 667:
 		if basepath[2] > 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 		if basepath[1] > 0:
 			runscored(basepath[1], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[1] = 0
 		if basepath[0] > 0:
 			basepath[2] = basepath[0]
@@ -900,6 +945,8 @@ def single(bat, pitch, basepath, onetick, score, inning, outs, batside, currentd
 						arm = int(y['Arm'])
 		if basepath[2] > 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 		if basepath[1] > 0:
 			runnerspeed = lookup(basepath[1], "H", "s_spd")
@@ -910,6 +957,8 @@ def single(bat, pitch, basepath, onetick, score, inning, outs, batside, currentd
 			if toscore >= 10:
 				if random.randint(1,20) <= toscore:
 					runscored(basepath[1], score, inning)
+					box_score(bat, pitch, basepath, "R", "pitcher")
+					box_score(bat, pitch, basepath, "RBI", "hitter")
 					basepath[1] = 0
 				else:
 					outs += 1
@@ -932,19 +981,29 @@ def double(bat, pitch, basepath, three, score, inning, outs, batside, currentdef
 	if three:
 		if basepath[2] > 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 		if basepath[1] > 0:
 			runscored(basepath[1], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 		if basepath[0] > 0:
 			runscored(basepath[0], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 		basepath[0] = 0
 		basepath[1] = bat["ID"]
 	#Double**
 	elif x <= 500:
 		if basepath[2] > 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 		if basepath[1] > 0:
 			runscored(basepath[1], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[1] = 0
 		if basepath[0] > 0:
 			basepath[2] = basepath[0]
@@ -981,9 +1040,13 @@ def double(bat, pitch, basepath, three, score, inning, outs, batside, currentdef
 						arm = int(y['Arm'])
 		if basepath[2] > 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 		if basepath[1] > 0:
 			runscored(basepath[1], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[1] = 0
 		if basepath[0] > 0:
 			runnerspeed = lookup(basepath[0], "H", "s_spd")
@@ -994,6 +1057,8 @@ def double(bat, pitch, basepath, three, score, inning, outs, batside, currentdef
 			if toscore >= 10:
 				if random.randint(1,20) <= toscore:
 					runscored(basepath[1], score, inning)
+					box_score(bat, pitch, basepath, "R", "pitcher")
+					box_score(bat, pitch, basepath, "RBI", "hitter")
 					basepath[0] = 0
 				else:
 					outs += 1
@@ -1009,10 +1074,16 @@ def double(bat, pitch, basepath, three, score, inning, outs, batside, currentdef
 def triple(bat, pitch, basepath, score, inning):
 	if basepath[2] > 0:
 		runscored(basepath[2], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 	if basepath[1] > 0:
 		runscored(basepath[1], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 	if basepath[0] > 0:
 		runscored(basepath[0], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 	basepath[1] = 0
 	basepath[0] = 0
 	basepath[2] = bat["ID"]
@@ -1020,16 +1091,24 @@ def triple(bat, pitch, basepath, score, inning):
 def homerun(bat, pitch, basepath, score, inning):
 	if basepath[2] > 0:
 		runscored(basepath[2], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 	if basepath[1] > 0:
 		runscored(basepath[1], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 	if basepath[0] > 0:
 		runscored(basepath[0], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 	runscored(bat['ID'], score, inning)
 	basepath = [0,0,0]
 
 def walkhbp(bat, pitch, basepath, score, inning):
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
 		runscored(basepath[2], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
+		box_score(bat, pitch, basepath, "RBI", "hitter")
 		basepath[2] = basepath[1]
 		basepath[1] = basepath[0]
 		basepath[0] = bat["ID"]
@@ -1165,6 +1244,8 @@ def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = basepath[1]
 			basepath[1] = basepath[0]
 			basepath[0] = 0
@@ -1175,6 +1256,8 @@ def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = basepath[1]
 				basepath[1] = basepath[0]
 				basepath[0] = 0
@@ -1185,6 +1268,8 @@ def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[1] = basepath[0]
 			basepath[0] = 0
 		elif infielddefense == 1:
@@ -1193,6 +1278,8 @@ def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[1] = basepath[0]
 				basepath[0] = 0
 			else:
@@ -1201,6 +1288,8 @@ def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = basepath[1]
 			basepath[1] = 0
 		elif infielddefense == 1:
@@ -1208,6 +1297,8 @@ def gbC(bat, pitch, basepath, score, inning, outs, infielddefense):
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = basepath[1]
 				basepath[1] = 0
 			else:
@@ -1240,6 +1331,8 @@ def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = basepath[1]
 			basepath[1] = 0
 			basepath[0] = bat["ID"]
@@ -1250,6 +1343,8 @@ def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = basepath[1]
 				basepath[1] = 0
 				basepath[0] = bat["ID"]
@@ -1260,6 +1355,8 @@ def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 			basepath[0] = bat["ID"]
 		elif infielddefense == 1:
@@ -1269,6 +1366,8 @@ def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = 0
 				basepath[0] = bat["ID"]
 			else:
@@ -1278,6 +1377,8 @@ def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = basepath[1]
 			basepath[1] = 0
 			basepath[0] = bat["ID"]
@@ -1288,6 +1389,8 @@ def gbB(bat, pitch, basepath, score, inning, outs, infielddefense):
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = basepath[1]
 				basepath[1] = 0
 				basepath[0] = bat["ID"]
@@ -1321,6 +1424,8 @@ def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
 		if outs == 0 and infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = basepath[1]
 			basepath[1] = 0
 			basepath[0] = 0
@@ -1333,6 +1438,8 @@ def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
 		elif infielddefense == 2:
 			if cornerd <= 5 and outs == 0:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = basepath[1]
 				basepath[1] = 0
 				basepath[0] = 0
@@ -1349,6 +1456,8 @@ def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
 		if outs == 0 and infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 			basepath[1] = 0
 			basepath[0] = 0
@@ -1361,6 +1470,8 @@ def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
 		elif infielddefense == 2:
 			if cornerd <= 5 and outs == 0:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = 0
 				basepath[1] = 0
 				basepath[0] = 0
@@ -1377,12 +1488,16 @@ def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
 		if infielddefense == 0:
 			runscored(basepath[2], score, inning)
+			box_score(bat, pitch, basepath, "R", "pitcher")
+			box_score(bat, pitch, basepath, "RBI", "hitter")
 			basepath[2] = 0
 		elif infielddefense == 1:
 			basepath[0] = 0
 		else:
 			if cornerd <= 5:
 				runscored(basepath[2], score, inning)
+				box_score(bat, pitch, basepath, "R", "pitcher")
+				box_score(bat, pitch, basepath, "RBI", "hitter")
 				basepath[2] = 0
 			else:
 				basepath[0] = 0
@@ -1413,15 +1528,18 @@ def gbA(bat, pitch, basepath, score, inning, outs, infielddefense):
 def pbwp(bat, pitch, basepath, score, inning, outs):
 	if basepath[2] > 0 and basepath[1] > 0 and basepath[0] > 0:
 		runscored(basepath[2], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
 		basepath[2] = basepath[1]
 		basepath[1] = basepath[0]
 		basepath[0] = 0
 	elif basepath[2] > 0 and basepath[1] == 0 and basepath[0] > 0:
 		runscored(basepath[2], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
 		basepath[1] = basepath[0]
 		basepath[0] = 0
 	elif basepath[2] > 0 and basepath[1] > 0 and basepath[0] == 0:
 		runscored(basepath[2], score, inning)
+		box_score(bat, pitch, basepath, "R", "pitcher")
 		basepath[2] = basepath[1]
 		basepath[1] = 0
 	elif basepath[2] == 0 and basepath[1] > 0 and basepath[0] > 0:
@@ -1569,40 +1687,61 @@ def xchart(bat, pitch, basepath, score, inning, outs, batside, currentdefense, i
 	if "SI" in result:
 		if result.count("*") == 1:
 			outs = single(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
+			box_score(bat, pitch, basepath, "AB", "hitter")
+			box_score(bat, pitch, basepath, "H", "hitter")
 			tiredhits += 1
 		else:
 			outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			box_score(bat, pitch, basepath, "AB", "hitter")
+			box_score(bat, pitch, basepath, "H", "hitter")
 			tiredhits += 1
 	elif "DO" in result:
 		if result.count("*") == 3:
 			outs = double(bat, pitch, basepath, True, score, inning, outs, batside, currentdefense)
+			box_score(bat, pitch, basepath, "AB", "hitter")
+			box_score(bat, pitch, basepath, "H", "hitter")
 			tiredhits += 1
 		else:
 			outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			box_score(bat, pitch, basepath, "AB", "hitter")
+			box_score(bat, pitch, basepath, "H", "hitter")
 			tiredhits += 1
 	elif "TR" in result:
 		triple(bat, pitch, basepath, score, inning)
+		box_score(bat, pitch, basepath, "AB", "hitter")
+		box_score(bat, pitch, basepath, "H", "hitter")
 		tiredhits += 1
 	elif "e" in result:
 		print("Error Check")
 		if result[1:2] == "1":
 			outs = single(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			box_score(bat, pitch, basepath, "AB", "hitter")
 			tiredhits += 1
 		elif result[1:2] == "2":
 			outs = double(bat, pitch, basepath, False, score, inning, outs, batside, currentdefense)
+			box_score(bat, pitch, basepath, "AB", "hitter")
 			tiredhits += 1
 		else:
 			triple(bat, pitch, basepath, score, inning)
+			box_score(bat, pitch, basepath, "AB", "hitter")
 	elif "gbA" in result:
 		outs = gbA(bat, pitch, basepath, score, inning, outs, infielddefense)
+		box_score(bat, pitch, basepath, "AB", "hitter")
+		box_score(bat, pitch, basepath, "IP", "pitcher")
 	elif "gbB" in result:
 		outs = gbB(bat, pitch, basepath, score, inning, outs, infielddefense)
+		box_score(bat, pitch, basepath, "AB", "hitter")
+		box_score(bat, pitch, basepath, "IP", "pitcher")
 	elif "gbC" in result:
 		outs = gbC(bat, pitch, basepath, score, inning, outs, infielddefense)
+		box_score(bat, pitch, basepath, "AB", "hitter")
+		box_score(bat, pitch, basepath, "IP", "pitcher")
 	elif ("pb" in result) or ("wp" in result):
 		outs = pbwp(bat, pitch, basepath, score, inning, outs) 
 		catchflag = False
 	elif "fo" in result:
+		box_score(bat, pitch, basepath, "AB", "hitter")
+		box_score(bat, pitch, basepath, "IP", "pitcher")
 		outs += 1
 	else:
 		print("X Rating - Out")
@@ -1613,7 +1752,7 @@ def runscored(runner, score, inning):
 	print("*** RUN SCORED ***")
 	trueinning = inning - 1
 	score[trueinning] = score[trueinning] + 1
-	box_score(runner,"0","0","R")
+	box_score(runner,"0","0","R","hitter")
 
 def endurancecheck(endurance):
 	inningary = endurance.split("S(")
@@ -1623,29 +1762,43 @@ def endurancecheck(endurance):
 		secondnum = inningary[1].split(")") 
 	return int(secondnum[0])	
 
-def box_score(bat, pitch, basepath, category):
-	if category == "R":
-		for x in home_hitting_box:
-			if x['ID'] == bat:
+def box_score(bat, pitch, basepath, category, type):
+	if type == "hitter":
+		# Look at runscored().  "R" is only for scoring runs.  'runner' is passed as the ID.  So 'runner' is actually bat here.
+		if category == "R":
+			for x in home_hitting_box:
+				if x['ID'] == bat:
+					x[category] += 1
+					print(f"{x['FirstName']} {x['LastName']} - {category}: {x[category]}")
+					return
+
+			for y in away_hitting_box:
+				if y['ID'] == bat:
+					y[category] += 1
+					print(f"{y['FirstName']} {y['LastName']} - {category}: {y[category]}")
+					return
+
+		else:	
+			for x in home_hitting_box:
+				if x['ID'] == bat['ID']:
+					x[category] += 1
+					print(f"{x['FirstName']} {x['LastName']} - {category}: {x[category]}")
+					return
+
+			for y in away_hitting_box:
+				if y['ID'] == bat['ID']:
+					y[category] += 1
+					print(f"{y['FirstName']} {y['LastName']} - {category}: {y[category]}")
+					return
+	else:
+		for x in home_pitching_box:
+			if x['ID'] == pitch['ID']:
 				x[category] += 1
 				print(f"{x['FirstName']} {x['LastName']} - {category}: {x[category]}")
 				return
 
-		for y in away_hitting_box:
-			if y['ID'] == bat:
-				y[category] += 1
-				print(f"{y['FirstName']} {y['LastName']} - {category}: {y[category]}")
-				return
-
-	else:	
-		for x in home_hitting_box:
-			if x['ID'] == bat['ID']:
-				x[category] += 1
-				print(f"{x['FirstName']} {x['LastName']} - {category}: {x[category]}")
-				return
-
-		for y in away_hitting_box:
-			if y['ID'] == bat['ID']:
+		for y in away_pitching_box:
+			if y['ID'] == pitch['ID']:
 				y[category] += 1
 				print(f"{y['FirstName']} {y['LastName']} - {category}: {y[category]}")
 				return
@@ -1775,8 +1928,8 @@ homepitcher = homepitch[0]
 awaypitcher = awaypitch[0]
 homepitcher['Position'] = "P"
 awaypitcher['Position'] = "P"
-hometemplate = {"ID": homepitcher['ID'], "FirstName": homepitcher['FirstName'], "LastName": homepitcher['LastName'], "IP": 0, "H": 0, "R": 0, "ER": 0, "HR": 0, "SO": 0, "BB": 0}
-awaytemplate = {"ID": awaypitcher['ID'], "FirstName": awaypitcher['FirstName'], "LastName": awaypitcher['LastName'], "IP": 0, "H": 0, "R": 0, "ER": 0, "HR": 0, "SO": 0, "BB": 0}
+hometemplate = {"ID": homepitcher['ID'], "FirstName": homepitcher['FirstName'], "LastName": homepitcher['LastName'], "IP": 0, "H": 0, "R": 0, "ER": 0, "HR": 0, "K": 0, "BB": 0}
+awaytemplate = {"ID": awaypitcher['ID'], "FirstName": awaypitcher['FirstName'], "LastName": awaypitcher['LastName'], "IP": 0, "H": 0, "R": 0, "ER": 0, "HR": 0, "K": 0, "BB": 0}
 home_pitching_box.append(hometemplate)
 away_pitching_box.append(awaytemplate)
 
@@ -1807,10 +1960,13 @@ while count < 9:
 	count = count + 1
 
 
+print(homelineup)
+
 
 #print(homelineup[1])
 
 #home_defense = []
+
 home_defense = [{"ID": 38, "FirstName": "Ernie", "LastName": "Banks", "Position": "ss", "Range": 2, "ERating": 19, "Arm": 0},
 				{"ID": 47, "FirstName": "Albert", "LastName": "Belle", "Position": "lf", "Range": 3, "ERating": 8, "Arm": 0},
 				{"ID": 491, "FirstName": "Ryne", "LastName": "Sandberg", "Position": "2b", "Range": 1, "ERating": 8, "Arm": 0},
@@ -1885,8 +2041,6 @@ while count < 10:
 print("SP",awaypitcher['FirstName'],awaypitcher['LastName'])
 
 
-print(homepitcher)
-print(awaypitcher)
 outs = 0
 inning = 1
 awaycount = 0
@@ -1953,13 +2107,32 @@ print(f"{'PLAYER':<25}{'AB':>4}{'R':>4}{'H':>4}{'RBI':>5}{'HR':>4}")
 for player in away_hitting_box:
     print(f"{player['LastName']:<25}{player['AB']:>4}{player['R']:>4}{player['H']:>4}{player['RBI']:>5}{player['HR']:>4}")
 
+print("")
+print("----------------------------------------------------")
+print("")
+print(f"{'PITCHER':<25}{'IP':>4}{'R':>4}{'H':>4}{'K':>5}{'BB':>4}{'HR':>4}")
+for player in away_pitching_box:
+	innings = player['IP'] // 3
+	remainingouts = player['IP'] % 3
+	displayip = f"{innings}.{remainingouts}"
+	print(f"{player['LastName']:<25}{displayip:>4}{player['R']:>4}{player['H']:>4}{player['K']:>5}{player['BB']:>4}{player['HR']:>4}")
 print(" ")
 print(" ")
 print(" ")
 
+
 print(f"{'PLAYER':<25}{'AB':>4}{'R':>4}{'H':>4}{'RBI':>5}{'HR':>4}")
 for player in home_hitting_box:
     print(f"{player['LastName']:<25}{player['AB']:>4}{player['R']:>4}{player['H']:>4}{player['RBI']:>5}{player['HR']:>4}")
+print("")
+print("----------------------------------------------------")
+print("")
+print(f"{'PITCHER':<25}{'IP':>4}{'R':>4}{'H':>4}{'K':>5}{'BB':>4}{'HR':>4}")
+for player in home_pitching_box:
+	innings = player['IP'] // 3
+	remainingouts = player['IP'] % 3
+	displayip = f"{innings}.{remainingouts}"
+	print(f"{player['LastName']:<25}{displayip:>4}{player['R']:>4}{player['H']:>4}{player['K']:>5}{player['BB']:>4}{player['HR']:>4}")
 
 '''	
 print(" ")

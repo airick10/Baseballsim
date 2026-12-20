@@ -298,6 +298,40 @@ def getlineuporder(lineup, firstname, lastname, pitcherarm):
     		
 	return newlineup
 
+def setcurrentdefense(defense, lineup, pitcher):
+	for player in lineup:
+		if player['Position'] != "DH":
+			rangerating = 0
+			erating = 0
+			arm = 0
+			arydefense = player['Position'].lower()
+			if arydefense == "c":
+				arydefense = "ca"
+			defensestring = "s_" + arydefense
+			rangerating = player[defensestring] // 100
+			erating = player[defensestring] % 100
+			arm = 0
+			arminit = player['s_fielding'].split("(")
+
+			# The if here is a check if the player even has an arm.  IF this is an infielder, arm would just be 0.
+			if len(arminit) > 1:
+				armarray = arminit[1].split(")")
+				arm = int(armarray[0])
+			if arydefense == "ca":
+				arydefense = "c"
+			defense.append({"ID": player['ID'], "FirstName": player['FirstName'], "LastName": player['LastName'], "Position": arydefense, "Range": rangerating, "ERating": erating, "Arm": arm})
+			rangerating = 0
+			erating = 0
+			arm = 0
+
+	defsplit = pitcher['s_field'].split("-")
+	rangerating = int(defsplit[0])
+	erating = int(defsplit[1])
+	hold = pitcher['s_ho']
+	defense.append({"ID": pitcher['ID'], "FirstName": pitcher['FirstName'], "LastName": pitcher['LastName'], "Position": "p", "Range": rangerating, "ERating": erating, "Arm": arm})
+
+	return defense
+
 def extrabases(player):
 	# AGAINST RIGHT-HANDED PITCHERS
 
@@ -1951,8 +1985,8 @@ awaylineup = getlineup_json(awaydata, awaylineup, homepitcher['Throws'], homepit
 #homelineup = []
 count = 0
 while count < 9:
-	homelineup.append(homedata[count])
-	awaylineup.append(awaydata[count])
+	#homelineup.append(homedata[count])
+	#awaylineup.append(awaydata[count])
 	hometemplate = {"ID": homelineup[count]['ID'], "FirstName": homelineup[count]['FirstName'], "LastName": homelineup[count]['LastName'], "pinch": 0, "pinchposition": 0, "AB": 0, "H": 0, "R": 0, "RBI": 0, "HR": 0, "2B": 0, "3B": 0, "SB": 0, "CS": 0, "E": 0, "BB": 0, "SO": 0}
 	awaytemplate = {"ID": awaylineup[count]['ID'], "FirstName": awaylineup[count]['FirstName'], "LastName": awaylineup[count]['LastName'], "pinch": 0, "pinchposition": 0, "AB": 0, "H": 0, "R": 0, "RBI": 0, "HR": 0, "2B": 0, "3B": 0, "SB": 0, "CS": 0, "E": 0, "BB": 0, "SO": 0}
 	home_hitting_box.append(hometemplate)
@@ -1960,13 +1994,14 @@ while count < 9:
 	count = count + 1
 
 
-print(homelineup)
-
-
 #print(homelineup[1])
 
-#home_defense = []
+home_defense = []
+away_defense = []
 
+home_defense = setcurrentdefense(home_defense, homelineup, homepitcher)
+away_defense = setcurrentdefense(away_defense, homelineup, homepitcher)
+'''
 home_defense = [{"ID": 38, "FirstName": "Ernie", "LastName": "Banks", "Position": "ss", "Range": 2, "ERating": 19, "Arm": 0},
 				{"ID": 47, "FirstName": "Albert", "LastName": "Belle", "Position": "lf", "Range": 3, "ERating": 8, "Arm": 0},
 				{"ID": 491, "FirstName": "Ryne", "LastName": "Sandberg", "Position": "2b", "Range": 1, "ERating": 8, "Arm": 0},
@@ -1986,9 +2021,9 @@ away_defense = [{"ID": 554, "FirstName": "Jim", "LastName": "Thome", "Position":
 				{"ID": 158, "FirstName": "Willie", "LastName": "Davis", "Position": "cf", "Range": 2, "ERating": 8, "Arm": -1},
 				{"ID": 269, "FirstName": "Bobby", "LastName": "Higginson", "Position": "lf", "Range": 2, "ERating": 9, "Arm": -2}
 				]
+'''
 
-
-current_defense = []
+'''
 for x in homelineup:
 	#position = "ex"
 	posstring = x['s_fielding'].split("-")
@@ -2010,7 +2045,7 @@ for x in awaylineup:
 #y = (defenseformation(awaypitcher))
 #away_defense.append({"ID": awaypitcher['ID'], "FirstName": awaypitcher['FirstName'], "LastName": awaypitcher['LastName'], "Position": y[0], "Range": y[1], "ERating": y[2], "Arm": y[3]})
 away_defense.append({"ID": 356, "FirstName": "Babe", "LastName": "Ruth", "Position": "p", "Range": 1, "ERating": 16, "Arm": -3})
-
+'''
 
 for x in homepitch:
 	x = extrabases(x)
@@ -2048,6 +2083,7 @@ homecount = 0
 tiredhits = 0
 homescore = [0,0,0,0,0,0,0,0,0]
 awayscore = [0,0,0,0,0,0,0,0,0]
+current_defense = []
 homepitchertired = False
 awaypitchertired = False
 while inning < 10:

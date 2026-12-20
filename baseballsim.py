@@ -332,6 +332,22 @@ def setcurrentdefense(defense, lineup, pitcher):
 
 	return defense
 
+def getbench(jsondata, lineup, bench):
+	for player in jsondata:
+		benchbool = True
+		for playerchk in lineup:
+			if player['ID'] == playerchk['ID']:
+				benchbool = False
+		if benchbool:
+			bench.append(player)
+	return bench
+
+def getbullpen(jsondata, startingpitcher, bullpen):
+	for player in jsondata:
+		if "R" in player['s_endurance'] and player['ID'] != startingpitcher['ID']:
+			bullpen.append(player)
+	return bullpen
+
 def extrabases(player):
 	# AGAINST RIGHT-HANDED PITCHERS
 
@@ -1953,6 +1969,10 @@ home_hitting_box = []
 away_hitting_box = []
 home_pitching_box = []
 away_pitching_box = []
+homebench = []
+awaybench = []
+homebullpen = []
+awaybullpen = []
 #pitchrolls = 0
 #hitterrolls = 0
 #pitchrollslist = []
@@ -1993,6 +2013,10 @@ while count < 9:
 	away_hitting_box.append(awaytemplate)
 	count = count + 1
 
+homebench = getbench(homedata, homelineup, homebench)
+awaybench = getbench(awaydata, awaylineup, awaybench)
+homebullpen = getbullpen(homepitch, homepitcher, homebullpen)
+awaybullpen = getbullpen(awaypitch, awaypitcher, awaybullpen)
 
 #print(homelineup[1])
 
